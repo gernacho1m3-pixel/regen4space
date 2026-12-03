@@ -1,0 +1,17 @@
+{
+  "note": "Runtime service state is stored in data/state/services.json. Installed application state is stored in data/state/apps.json.",
+  "builtInServices": [
+    {
+      "id": "ssh",
+      "name": "SSH Server",
+      "port": 8022,
+      "package": "openssh"
+    },
+    {
+      "id": "nginx",
+      "name": "Nginx",
+      "port": 8080,
+      "package": "nginx"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "regen4-space",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Regen4 Space - Android Server Platform",
+  "main": "core/startup.js",
+  "scripts": {
+    "start": "node core/startup.js",
+    "server": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

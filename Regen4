@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+while [ -h "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "Regen4 Space requires Node.js. Run: pkg install nodejs-lts" >&2
+  exit 1
+fi
+
+if [ ! -d "$DIR/node_modules" ]; then
+  echo "Regen4 Space dependencies are missing. Run install.sh first." >&2
+  exit 1
+fi
+
+exec node "$DIR/core/startup.js" "$@"

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "auth": {
+    "username": "",
+    "passwordHash": "",
+    "createdAt": 0,
+    "updatedAt": 0
+  },
+  "appearance": {
+    "language": "en",
+    "accent": "#A3E635",
+    "panel": "#18181B",
+    "background": "#09090B",
+    "blur": 8
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8787,
+    "accessMode": "local",
+    "tunnelAutoStart": true
+  },
+  "tunnel": {
+    "token": "",
+    "hostname": "",
+    "tunnelName": "",
+    "useConfig": false
+  }
+}
