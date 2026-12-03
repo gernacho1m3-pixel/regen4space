@@ -345,6 +345,8 @@ function showAuth(status) {
     setupRequired: Boolean(status?.setupRequired),
     onAuthenticated: handleAuthenticated
   });
+  shellEl.classList.add('hidden');
+  authEl.classList.remove('hidden');
 }
 
 async function handleAuthenticated(status) {
