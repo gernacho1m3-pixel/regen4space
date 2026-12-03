@@ -310,6 +310,8 @@ async function logout() {
   shellEl.classList.add('hidden');
   authEl.classList.remove('hidden');
   authEl.innerHTML = '';
+  authEl.classList.remove('hidden');
+  shellEl.classList.add('hidden');
   hideBoot();
   showAuth({ setupRequired: false, authenticated: false });
   toast(t('auth.signedOut'), 'success');
