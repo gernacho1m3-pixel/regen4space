@@ -420,9 +420,12 @@ async function boot() {
       hideBoot();
     }
   } catch (error) {
-    // Boot failed (e.g. the server was not reachable yet). Always hide the
-    // splash so it can never stay stuck, then show an actionable retry screen
-    // instead of a frozen loading indicator.
+    // Boot failed (e.g. the server was not reachable yet). Report the real
+    // cause on screen (boot-guard) and show an actionable retry screen instead
+    // of a frozen loading indicator.
+    if (typeof window.__regen4BootError === 'function') {
+      window.__regen4BootError((error && (error.message || error.status)) || 'boot failed');
+    }
     hideBoot();
     showBootFailure(localizeError(error));
   }
